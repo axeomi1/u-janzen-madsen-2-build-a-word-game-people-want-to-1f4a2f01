@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDCHAIN — The Last-Letter Gambit</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🔗 WORDCHAIN <span class="tagline">The Last-Letter Gambit</span></div>
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">COMBO</span><span id="hud-combo" class="hud-value">×1</span></div>
+      <div class="hud-box"><span class="hud-label">LEVEL</span><span id="hud-level" class="hud-value">1</span></div>
+      <div class="hud-box"><span class="hud-label">LIVES</span><span id="hud-lives" class="hud-value">♥♥♥</span></div>
+      <div class="hud-box"><span class="hud-label">BEST</span><span id="hud-best" class="hud-value">0</span></div>
+    </div>
+  </header>
+
+  <div id="timer-wrap"><div id="timer-bar"></div><span id="timer-text">25s</span></div>
+
+  <section id="curses">
+    <div id="cursed-box" class="curse-box cursed">☠ CURSED LETTER <b id="cursed-letter">S</b> — no word may use it</div>
+    <div id="gold-box" class="curse-box gold">★ GOLD LETTER <b id="gold-letter">G</b> — words using it score ×2</div>
+  </section>
+
+  <section id="prompt">
+    <span class="prompt-label">NEXT WORD MUST START WITH</span>
+    <span id="next-letter" class="next-letter">?</span>
+    <span id="chain-count" class="prompt-count">chain: 0 words</span>
+  </section>
+
+  <section id="chain" aria-label="Word chain"></section>
+
+  <div id="feedback" role="status" aria-live="polite">Type a word and press Enter.</div>
+
+  <section id="entry">
+    <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
+           spellcheck="false" maxlength="14" placeholder="TYPE A WORD…" aria-label="Type your word">
+    <button id="submit-btn" type="button">ENTER ⏎</button>
+    <button id="clear-btn" type="button">CLEAR</button>
+  </section>
+
+  <section id="keyboard" aria-label="On-screen keyboard"></section>
+
+  <section id="history">
+    <h2>Words played</h2>
+    <ol id="history-list"></ol>
+  </section>
+
+  <footer id="foot">Keyboard: type letters, Enter to submit, Backspace to delete · Mouse: tap the letter keys · P pauses</footer>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="panel">
+    <h1>🔗 WORDCHAIN</h1>
+    <p class="subtitle">The Last-Letter Gambit</p>
+    <p class="twist">Every word must begin with the <b>last letter</b> of the word before it —
+    but each level a <b class="cursed-text">cursed letter</b> is banned from every word, a
+    <b class="gold-text">gold letter</b> pays double, and the clock shrinks as your chain grows.</p>
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li>We give you a seed word, e.g. <b>COMET</b>. Your word must start with its last letter: <b>T</b>.</li>
+      <li>Type any real word from the wordbook (3+ letters) and press <b>Enter</b>. No repeats.</li>
+      <li>Never use the <b class="cursed-text">cursed letter</b>. Words with the <b class="gold-text">gold letter</b> score ×2.</li>
+      <li>Chain fast: every 3-word streak raises your combo multiplier (up to ×4). Long words (7+) earn +30.</li>
+      <li>Beat the clock or lose a life. 3 lives. Every 5 words: new level, new curse, less time.</li>
+    </ol>
+    <p class="controls"><b>Controls:</b> type on your keyboard (Enter = submit, Backspace = delete) or tap the on-screen keys. <b>P</b> pauses.</p>
+    <button id="start-btn" type="button" class="big-btn">▶ START CHAINING</button>
+    <p class="best-line">Best score: <b id="title-best">0</b></p>
+  </div>
+</div>
+
+<div id="over-screen" class="overlay hidden">
+  <div class="panel">
+    <h1>⛓ CHAIN BROKEN</h1>
+    <p class="subtitle">Game over — the chain ends here.</p>
+    <div class="final-stats">
+      <div><span class="stat-label">FINAL SCORE</span><span id="final-score" class="stat-value">0</span></div>
+      <div><span class="stat-label">CHAIN LENGTH</span><span id="final-chain" class="stat-value">0</span></div>
+      <div><span class="stat-label">LONGEST WORD</span><span id="final-longest" class="stat-value">—</span></div>
+      <div><span class="stat-label">BEST SCORE</span><span id="final-best" class="stat-value">0</span></div>
+    </div>
+    <p id="final-words" class="final-words"></p>
+    <button id="again-btn" type="button" class="big-btn">↻ PLAY AGAIN</button>
+    <p class="hint">Tip: long words with the gold letter, chained quickly, are where the big points live.</p>
+  </div>
+</div>
+
+<div id="pause-screen" class="overlay hidden">
+  <div class="panel small">
+    <h1>⏸ PAUSED</h1>
+    <p>Press <b>P</b> or click Resume to keep chaining.</p>
+    <button id="resume-btn" type="button" class="big-btn">▶ RESUME</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite" class="sr-only"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
